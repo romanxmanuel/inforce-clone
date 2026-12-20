@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join the team | VTR Financial Group, powered by Eterna</title>
+<meta name="description" content="Placeholder demo clone for internal review. Sell life insurance from home on inbound calls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">VTR <span>Leads</span><small>Powered by Eterna</small></a>
+    <nav>
+      <a href="index.html#packages">Packages</a>
+      <a href="index.html#how-week">How a week works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="join.html">Join the team</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeToggle" title="Switch light and dark theme" aria-label="Switch theme">&#9788;</button>
+      <a class="btn" href="#apply">Check if I'm a fit</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" style="text-align:center">
+    <p class="eyebrow rv">Join the team</p>
+    <h1 class="rv rv-d1">Sell life insurance from home.<br><span class="gold">The calls come to you.</span></h1>
+    <p class="sub rv rv-d2" style="margin-left:auto;margin-right:auto">Inbound calls only. No cold dialing, no bought lists to chase. Live calls from people asking about coverage ring you, and the people who run this team coach you on live deals.</p>
+  </div>
+
+  <!-- WIZARD -->
+  <div class="wizard rv" id="apply">
+    <div class="wiz-meta"><span id="wizStepLabel">Step 1 of 9</span><span>About 2 minutes</span></div>
+    <div class="progress"><i id="wizBar"></i></div>
+    <div id="wizBody"></div>
+    <button class="wiz-back" id="wizBack" style="visibility:hidden">&#8592; Back</button>
+    <p class="demo-note">Demo form. Answers stay in your browser and nothing is sent anywhere. Sample screens. Names are made up.</p>
+  </div>
+
+  <!-- THREE THINGS PEOPLE ASK -->
+  <section>
+    <h2 class="rv">Three things <span style="color:var(--gold)">people ask</span></h2>
+    <div class="ask3">
+      <div class="item rv"><div class="num">1</div><p><b>Not licensed yet?</b><br>You can still apply. We point you to a pre-licensing course, and you start selling once your license is active.</p></div>
+      <div class="item rv rv-d1"><div class="num">2</div><p><b>Is it commission only?</b><br>Yes. You earn on the policies you place. Results vary and income is never guaranteed.</p></div>
+      <div class="item rv rv-d2"><div class="num">3</div><p><b>Who is behind this?</b><br>Roman and the VTR leadership team. The people on this page still coach agents every week.</p></div>
+    </div>
+  </section>
+
+  <!-- OWNERS -->
+  <section style="padding-top:10px">
+    <p class="eyebrow rv">The owners</p>
+    <h2 class="rv">Read by the owners, <span style="color:var(--gold)">not a recruiter bot</span></h2>
+    <p class="lede rv">Every application is read by the leadership team itself. Placeholder names below, swap in the real roster before this goes anywhere public.</p>
+    <div class="owners">
+      <div class="owner rv"><div class="avatar">RM</div><b>Roman Manuel</b><p style="color:var(--muted);font-size:.9rem">Team lead</p></div>
+      <div class="owner rv rv-d1"><div class="avatar">?</div><b>Owner (placeholder)</b><p style="color:var(--muted);font-size:.9rem">Owner</p></div>
+      <div class="owner rv rv-d2"><div class="avatar">?</div><b>Owner (placeholder)</b><p style="color:var(--muted);font-size:.9rem">Owner</p></div>
+      <div class="owner rv rv-d3"><div class="avatar">?</div><b>Owner (placeholder)</b><p style="color:var(--muted);font-size:.9rem">Owner</p></div>
+    </div>
+  </section>
+
+  <div style="text-align:center;padding:16px 0 30px">
+    <h2 style="font-size:2.2rem;margin-bottom:8px">See if you are a fit. It takes two minutes.</h2>
+    <p style="color:var(--muted);margin-bottom:16px">Answer the 9 questions above and the team texts you the next step.</p>
+    <a class="btn" href="#apply">Check if I'm a fit</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><b style="color:var(--text)">VTR Financial Group</b>, powered by Eterna Insurance Solutions.</p>
+      <p>Demo mock built for internal review. Placeholder copy throughout.</p>
+    </div>
+    <div>
+      <p><a href="terms.html">Terms of service</a> &nbsp; <a href="privacy.html">Privacy policy</a> &nbsp; <a href="index.html">Buy calls</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  var header = $("#siteHeader");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 8);
+  }, {passive:true});
+
+  var root = document.documentElement;
+  $("#themeToggle").addEventListener("click", function(){
+    root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  $$(".rv").forEach(function(el){ io.observe(el); });
+
+  /* 9 step wizard */
+  var steps = [
+    { q:"Do you have a life insurance license?", p:"Answer 9 quick questions. A team owner reads it and texts you the next step.", opts:["Yes, I am licensed","Not yet","I am studying for it now"] },
+    { q:"How many states are you licensed in?", p:"One state is enough to start. More states means more calls can route to you.", opts:["Just 1","2 to 10","11 to 25","26 or more","Not licensed yet"] },
+    { q:"What do you want to sell?", p:"Most of our call volume is final expense. Pick the closest fit.", opts:["Final expense","Mortgage protection","IUL and wealth products","Not sure yet"] },
+    { q:"How many hours a week can you work the phones?", p:"Calls run Monday to Friday, 10 AM to 7 PM ET. Part of the day is fine.", opts:["Under 10 hours","10 to 25 hours","25 to 40 hours","40 plus hours"] },
+    { q:"Have you sold insurance over the phone before?", p:"Phone experience helps. It is not required. Coaching covers the rest.", opts:["Yes, by phone","In person only","No sales experience yet"] },
+    { q:"Do you have a quiet place to take calls from home?", p:"Callers need to hear you clearly, with no background noise.", opts:["Yes, ready to go","Setting one up now","Not yet"] },
+    { q:"When could you start?", p:"Licensed agents can be on calls fast once contracting clears.", opts:["This week","In about 2 weeks","Next month","Just looking for now"] },
+    { q:"What is your National Producer Number?", p:"Licensed agents only. Leave it blank if you are not licensed yet. Type it in and hit Continue.", input:"NPN (numbers only)", opts:null },
+    { q:"Where do we send the next step?", p:"Your name, email and the phone number you want the text on.", form:true, opts:null }
+  ];
+  var idx = 0;
+  var body = $("#wizBody"), bar = $("#wizBar"), label = $("#wizStepLabel"), back = $("#wizBack");
+
+  function render(){
+    label.textContent = "Step " + (idx + 1) + " of " + steps.length;
+    bar.style.width = ((idx + 1) / steps.length * 100) + "%";
+    back.style.visibility = idx === 0 ? "hidden" : "visible";
+    var s = steps[idx];
+    body.innerHTML = "";
+    var div = document.createElement("div");
+    div.className = "wiz-step active";
+    var h = document.createElement("h2"); h.textContent = s.q; div.appendChild(h);
+    var p = document.createElement("p"); p.textContent = s.p; div.appendChild(p);
+
+    if(s.opts){
+      s.opts.forEach(function(opt){
+        var b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = opt;
+        b.addEventListener("click", function(){
+          b.classList.add("picked");
+          setTimeout(next, 220);
+        });
+        div.appendChild(b);
+      });
+    } else if(s.input){
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.inputMode = "numeric"; inp.placeholder = s.input;
+      inp.style.cssText = "width:100%;background:var(--bg-soft);border:1px solid var(--card-line);color:var(--text);border-radius:10px;padding:.75rem 1rem;font:inherit;margin-bottom:12px";
+      div.appendChild(inp);
+      var go = document.createElement("button");
+      go.className = "btn"; go.textContent = "Continue";
+      go.addEventListener("click", next);
+      div.appendChild(go);
+    } else if(s.form){
+      var form = document.createElement("form");
+      form.innerHTML =
+        "<div class='field'><label>Full name</label><input required autocomplete='name'></div>" +
+        "<div class='field'><label>Email</label><input type='email' required autocomplete='email'></div>" +
+        "<div class='field'><label>Mobile phone for the follow-up text</label><input type='tel' required autocomplete='tel'></div>";
+      var send = document.createElement("button");
+      send.className = "btn"; send.type = "submit"; send.textContent = "Send my answers";
+      form.appendChild(send);
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        body.innerHTML = "";
+        var done = document.createElement("div");
+        done.className = "wiz-step active";
+        done.innerHTML = "<h2>Got it.</h2><p>In the live version, an owner reads your answers and texts you the next step. In this demo, nothing was sent anywhere.</p>";
+        body.appendChild(done);
+        label.textContent = "Done";
+        bar.style.width = "100%";
+        back.style.visibility = "hidden";
+      });
+      div.appendChild(form);
+    }
+    body.appendChild(div);
+  }
+  function next(){ if(idx < steps.length - 1){ idx++; render(); } }
+  back.addEventListener("click", function(){ if(idx > 0){ idx--; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

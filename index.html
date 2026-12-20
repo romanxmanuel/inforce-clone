@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTR Financial Group | Live inbound insurance calls, by the week</title>
+<meta name="description" content="Placeholder demo clone for internal review. Buy a week of live inbound life insurance calls. Powered by Eterna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a class="logo" href="index.html">VTR <span>Leads</span><small>Powered by Eterna</small></a>
+    <nav>
+      <a href="#packages">Packages</a>
+      <a href="#how-week">How a week works</a>
+      <a href="#streak">Streak</a>
+      <a href="#outbound">Outbound leads</a>
+      <a href="#faq">FAQ</a>
+      <a href="join.html">Join the team</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeToggle" title="Switch light and dark theme" aria-label="Switch theme">&#9788;</button>
+      <button class="btn" data-buy="Core Week">Buy calls</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="eyebrow rv">Inbound live calls</p>
+    <h1 class="rv rv-d1">Inbound calls,<br><span class="gold">one week at a time.</span></h1>
+    <p class="sub rv rv-d2">Pick a package, pay for the week, and live calls from people asking about life insurance ring straight to you. Choose the premium line or the value line. Full detail sits under each card.</p>
+
+    <div class="rv rv-d3">
+      <div class="mode-toggle" role="tablist" aria-label="Call source">
+        <span class="pill" id="modePill"></span>
+        <button id="btnMain" class="active" role="tab">Main</button>
+        <button id="btnAlt" role="tab">Alternate</button>
+      </div>
+      <p class="mode-note" id="modeNote">Main: our premium line. Your phone rings first.</p>
+    </div>
+
+    <div class="hero-lines">
+      <div class="hero-line rv rv-d3">
+        <b>Main</b>
+        <div class="per">$35 per call</div>
+        <p style="color:var(--muted)">The premium line. Calls from our own phone line, first in the ring order.</p>
+      </div>
+      <div class="hero-line rv rv-d4">
+        <b>Alternate</b>
+        <div class="per">$20 per call</div>
+        <p style="color:var(--muted)">The same weekly packages, fed by agency funnels, at the lower per-call price.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACKAGES -->
+  <section id="packages" style="padding-top:20px">
+    <div class="cards">
+
+      <article class="card rv">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3"><circle cx="50" cy="38" r="16"/><path d="M22 82c4-14 14-20 28-20s24 6 28 20"/><path d="M30 34a20 20 0 0 1 40 0"/><rect x="24" y="34" width="9" height="16" rx="4" fill="var(--gold)"/><rect x="67" y="34" width="9" height="16" rx="4" fill="var(--gold)"/><path d="M70 50c0 8-6 12-14 13"/></svg>
+        </div>
+        <p class="pkg">Core Week</p>
+        <h3>You set 5 to 15 calls a day</h3>
+        <p class="price"><span class="swap" data-main="$1,750" data-alt="$1,000">$1,750</span> <small>per week</small></p>
+        <p class="percall"><b class="swap" data-main="$35" data-alt="$20">$35</b> per billable call</p>
+        <p class="note">Agents on our own team pay a lower internal rate. <a href="join.html">Join the team</a>.</p>
+        <p class="note">Same package on the other line runs at that line's per-call price. Promo codes do not apply.</p>
+        <ul>
+          <li>Real people calling about life insurance</li>
+          <li>No contracts, cancel a plan any week</li>
+          <li>Up to 50 calls in the week</li>
+          <li>One-day trial available first</li>
+        </ul>
+        <button class="how-toggle" aria-expanded="false">How it works <span class="chev">&#9662;</span></button>
+        <div class="how-panel">
+          <ol>
+            <li><span><b>Buy the week.</b> The payment lands on your account as call credit.</span></li>
+            <li><span><b>Calls route to you.</b> For 7 days from the start day: today when you pay before 10 AM ET, otherwise the next business day.</span></li>
+            <li><span><b>Each billable call draws down credit</b> at the per-call price. Very short calls, callbacks from your own clients, and dead air calls you flag for review cost nothing.</span></li>
+            <li><span><b>Unused calls stay yours</b> as credited calls for 2 weeks.</span></li>
+          </ol>
+        </div>
+        <p class="who"><b>Who it is for:</b> agencies and independent reps who can answer 5 to 15 calls a day. Buying for a team? Message us.</p>
+        <button class="btn buy" data-buy="Core Week">Buy Core Week</button>
+      </article>
+
+      <article class="card rv rv-d1">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3"><rect x="18" y="58" width="64" height="10" rx="3"/><circle cx="50" cy="34" r="15"/><path d="M28 32a22 22 0 0 1 44 0"/><rect x="22" y="32" width="9" height="15" rx="4" fill="var(--gold)"/><rect x="69" y="32" width="9" height="15" rx="4" fill="var(--gold)"/><path d="M24 78h52"/></svg>
+        </div>
+        <p class="pkg">Overtime Week</p>
+        <h3>First in line, every morning</h3>
+        <p class="price"><span class="swap" data-main="$2,100" data-alt="$1,200">$2,100</span> <small>per week</small></p>
+        <p class="percall"><b class="swap" data-main="$35" data-alt="$20">$35</b> per billable call</p>
+        <p class="note">Agents on our own team pay a lower internal rate. <a href="join.html">Join the team</a>.</p>
+        <p class="note">Same package on the other line runs at that line's per-call price. Promo codes do not apply.</p>
+        <button class="how-toggle" aria-expanded="false">How it works <span class="chev">&#9662;</span></button>
+        <div class="how-panel">
+          <ol>
+            <li><span><b>Buy the week.</b> The payment lands on your account as call credit.</span></li>
+            <li><span><b>Priority routing.</b> On Main, your first 2 calls each day come through the priority line. After that you hold the daily first-in-line count you picked: 5, 7, 10, 12 or 15.</span></li>
+            <li><span><b>Each billable call draws down credit</b> at the per-call price. Very short calls, callbacks from your own clients, and flagged dead air calls cost nothing.</span></li>
+            <li><span><b>Unused calls stay yours</b> as credited calls for 2 weeks.</span></li>
+          </ol>
+        </div>
+        <p class="who"><b>Who it is for:</b> teams that want the front of the line each morning and the biggest week on the board, up to 60 calls.</p>
+        <button class="btn buy" data-buy="Overtime Week">Buy Overtime Week</button>
+      </article>
+
+      <article class="card rv rv-d2">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3"><circle cx="50" cy="36" r="15"/><path d="M26 84c3-13 12-19 24-19s21 6 24 19"/><path d="M29 33a21 21 0 0 1 42 0"/><rect x="23" y="33" width="9" height="15" rx="4" fill="var(--gold)"/><rect x="68" y="33" width="9" height="15" rx="4" fill="var(--gold)"/></svg>
+        </div>
+        <p class="pkg">Lite Week</p>
+        <h3>You set up to 7 calls a day</h3>
+        <p class="price"><span class="swap" data-main="$1,225" data-alt="$700">$1,225</span> <small>per week</small></p>
+        <p class="percall"><b class="swap" data-main="$35" data-alt="$20">$35</b> per billable call</p>
+        <p class="note">Agents on our own team pay a lower internal rate. <a href="join.html">Join the team</a>.</p>
+        <p class="note">Same package on the other line runs at that line's per-call price. Promo codes do not apply.</p>
+        <button class="how-toggle" aria-expanded="false">How it works <span class="chev">&#9662;</span></button>
+        <div class="how-panel">
+          <ol>
+            <li><span><b>Buy the week.</b> The payment lands on your account as call credit.</span></li>
+            <li><span><b>Up to 7 calls a day</b> for 7 days from the start day: today when you pay before 10 AM ET, otherwise the next business day.</span></li>
+            <li><span><b>Each billable call draws down credit</b> at the per-call price. Very short calls, callbacks from your own clients, and flagged dead air calls cost nothing.</span></li>
+            <li><span><b>Unused calls stay yours</b> as credited calls for 2 weeks.</span></li>
+          </ol>
+        </div>
+        <p class="who"><b>Who it is for:</b> reps starting out, or anyone who only works part of the day. Up to 35 calls in the week.</p>
+        <button class="btn buy" data-buy="Lite Week">Buy Lite Week</button>
+      </article>
+    </div>
+
+    <div class="cards two">
+      <article class="card rv">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M28 44a22 22 0 0 1 44 0"/><rect x="20" y="42" width="12" height="20" rx="5" fill="var(--gold)"/><rect x="68" y="42" width="12" height="20" rx="5" fill="var(--gold)"/><path d="M74 62c-1 9-8 14-18 15"/><circle cx="50" cy="84" r="3" fill="var(--gold)"/></svg>
+        </div>
+        <p class="pkg">One-Day Trial</p>
+        <h3>One full day of live calls</h3>
+        <p class="price"><span class="swap" data-main="$325" data-alt="$200">$325</span> <small>for one day</small></p>
+        <p class="percall"><b class="swap" data-main="10" data-alt="10">10</b> first-in-line calls, then backup for the rest of the day. A 7 call version runs <b class="swap" data-main="$245" data-alt="$140">$245</b>.</p>
+        <p class="note">Covers today when you pay before 10 AM ET, otherwise the next business day, Monday to Friday, 10 AM to 7 PM ET. Bought on a weekend, it covers Monday.</p>
+        <button class="how-toggle" aria-expanded="false">How the trial works <span class="chev">&#9662;</span></button>
+        <div class="how-panel">
+          <ol>
+            <li><span><b>Pick your day</b> under the 10 AM ET rule above.</span></li>
+            <li><span><b>Weekend buys cover Monday.</b></span></li>
+            <li><span><b>You are first in line</b> for your first 10 calls (7 on the smaller trial).</span></li>
+            <li><span><b>Then you move to backup</b> for the rest of the day. Backup calls that day are free.</span></li>
+            <li><span><b>Any of the 10 you do not use</b> stay on your account for 2 weeks.</span></li>
+          </ol>
+        </div>
+        <button class="btn buy" data-buy="One-Day Trial">Buy the trial day</button>
+      </article>
+
+      <article class="card rv rv-d1" style="justify-content:center;text-align:center;align-items:center">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none" stroke="var(--gold)" stroke-width="3"><path d="M50 12l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z"/><circle cx="50" cy="66" r="12"/><path d="M32 90c3-9 9-13 18-13s15 4 18 13"/></svg>
+        </div>
+        <p class="pkg">Work with us instead</p>
+        <h3>Want to join our team?</h3>
+        <p class="note" style="max-width:340px">Team agents take these same calls at an internal rate and get coached by the people who run the phones. Two minutes to check your fit.</p>
+        <a class="btn" href="join.html">Learn more</a>
+      </article>
+    </div>
+
+    <article class="card rv" style="margin-top:18px">
+      <p class="pkg">Overflow calls</p>
+      <h3>Backup agent seat</h3>
+      <p class="price">$75 <small>per day</small> &nbsp; $375 <small>per week</small></p>
+      <ul>
+        <li>Steps in only when every first-in-line agent is busy. No promised count.</li>
+        <li>One price. A backup seat takes overflow from both Main and Alternate.</li>
+        <li>A week runs 5 business days from the day you buy.</li>
+        <li>Calls that land on a backup seat are free.</li>
+      </ul>
+      <button class="how-toggle" aria-expanded="false">How it works <span class="chev">&#9662;</span></button>
+      <div class="how-panel">
+        <ol>
+          <li><span><b>Buy a day for $75 or a week for $375.</b></span></li>
+          <li><span><b>When every agent is busy,</b> overflow calls route to you from both lines.</span></li>
+          <li><span><b>A day covers the day you pay</b> when you pay before 10 AM ET, Monday to Saturday, otherwise the next business day.</span></li>
+          <li><span><b>A week starts the day a backup day would</b> and runs 7 days, covering 5 business days.</span></li>
+          <li><span><b>Backup calls are free.</b> No promised count.</span></li>
+        </ol>
+      </div>
+      <p class="who"><b>Who it is for:</b> agents who want overflow calls with no per-call cost.</p>
+      <button class="btn buy" data-buy="Backup Seat">Buy a backup seat</button>
+    </article>
+  </section>
+
+  <!-- HOW A WEEK WORKS -->
+  <section id="how-week">
+    <p class="eyebrow rv">The mechanics</p>
+    <h2 class="rv">How a week <span style="color:var(--gold)">works</span></h2>
+    <dl class="deflist">
+      <div class="defrow rv"><dt>Starts</dt><dd>Today when you pay before <b>10 AM ET</b>. After that, the next business day.</dd></div>
+      <div class="defrow rv"><dt>Runs</dt><dd><b>7 days</b> from the start day.</dd></div>
+      <div class="defrow rv"><dt>Each call</dt><dd>Every billable call draws the per-call price off your credit, up to the daily first-in-line count you set in the portal: <b>5, 7, 10, 12 or 15</b> a day, starting at 10 (up to 7 on a Lite Week).</dd></div>
+      <div class="defrow rv"><dt>Free calls</dt><dd>Calls of <b>15 seconds or less</b>, callbacks from your own returning clients, and calls you send to review that turn out to be dead air.</dd></div>
+      <div class="defrow rv"><dt>Unused calls</dt><dd>Calls you do not use convert to credited calls that night and stay on your account for <b>2 weeks</b>.</dd></div>
+      <div class="defrow rv"><dt>Saturday</dt><dd>Saturday is not a standard call day. Only agents holding a Saturday Day take Saturday calls, and only on Saturdays the team switches on.</dd></div>
+    </dl>
+
+    <div class="nudge rv">
+      <div>
+        <h3>Not sure yet?</h3>
+        <p>Run a single trial day first. <b class="swap" data-main="From $245." data-alt="From $140.">From $245.</b></p>
+      </div>
+      <button class="btn" data-buy="One-Day Trial">Try one day</button>
+    </div>
+
+    <div class="nudge rv" style="background:var(--card);border-color:var(--card-line)">
+      <div>
+        <h3>Dialer seat</h3>
+        <p>Buying calls requires an active dialer seat: <b>$50 a month</b> per agent, added to your first checkout.</p>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:26px">
+      <h3 style="font-size:1.4rem;margin-bottom:8px">Every price</h3>
+      <p style="color:var(--muted)"><b style="color:var(--text)">Main:</b> Lite $1,225, Core $1,750, Overtime $2,100, One-Day Trial $325 ($245 for 7 calls).</p>
+      <p style="color:var(--muted)"><b style="color:var(--text)">Alternate:</b> Lite $700, Core $1,000, Overtime $1,200, One-Day Trial $200 ($140 for 7 calls).</p>
+      <p style="color:var(--muted)">Backup seats carry one price on both lines.</p>
+    </div>
+  </section>
+
+  <!-- STREAK -->
+  <section id="streak">
+    <p class="eyebrow rv">Subscriber streak</p>
+    <h2 class="rv">Five weeks in a row.<br><span style="color:var(--gold)">$100 off every week.</span></h2>
+    <p class="lede rv">Main Core and Overtime subscribers take $25 off for every consecutive week, up to $100 off. Lite Weeks and Alternate weeks sit outside the streak.</p>
+    <div class="streak-track rv"><div class="streak-fill" id="streakFill"></div></div>
+    <div class="streak-steps">
+      <div class="streak-step rv"><div class="off">$<span class="count" data-count="0">0</span></div><div class="wk">Week 1, list price</div></div>
+      <div class="streak-step rv rv-d1"><div class="off">$<span class="count" data-count="25">0</span></div><div class="wk">Week 2 in a row</div></div>
+      <div class="streak-step rv rv-d2"><div class="off">$<span class="count" data-count="50">0</span></div><div class="wk">Week 3 in a row</div></div>
+      <div class="streak-step rv rv-d3"><div class="off">$<span class="count" data-count="75">0</span></div><div class="wk">Week 4 in a row</div></div>
+      <div class="streak-step rv rv-d4"><div class="off">$<span class="count" data-count="100">0</span></div><div class="wk">Week 5 in a row</div></div>
+    </div>
+  </section>
+
+  <!-- OUTBOUND -->
+  <section id="outbound">
+    <p class="eyebrow rv">Outbound leads</p>
+    <h2 class="rv">Outbound leads, <span style="color:var(--gold)">priced by premium</span></h2>
+    <p class="lede rv">Written leads priced by the monthly premium the person says they are willing to pay. Each lead carries name, date of birth, phone, email, state, gender and that premium figure. Your agent calls them. These are not live transfers.</p>
+    <p style="margin-top:16px" class="rv"><span class="badge">Coming soon</span> <span style="color:var(--muted)">Planned pricing. Not on sale yet.</span></p>
+    <form class="notify rv" id="notifyForm">
+      <input type="email" required placeholder="Email me when outbound leads open" aria-label="Email address">
+      <button class="btn" type="submit">Notify me</button>
+    </form>
+    <p class="form-ok" id="notifyOk">You are on the list. We will email you at launch.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <p class="eyebrow rv">FAQ</p>
+    <h2 class="rv">Questions, <span style="color:var(--gold)">answered.</span></h2>
+    <div class="faq rv" id="faqList"></div>
+  </section>
+
+  <div style="text-align:center;padding:20px 0 10px">
+    <h2 style="font-size:2.2rem;margin-bottom:14px">Talk it over first?</h2>
+    <a class="btn" href="mailto:support@example.com">Message us</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><b style="color:var(--text)">VTR Financial Group</b>, powered by Eterna Insurance Solutions.</p>
+      <p>Demo mock built for internal review. Placeholder copy throughout. Not a live storefront.</p>
+    </div>
+    <div>
+      <p><a href="terms.html">Terms of service</a> &nbsp; <a href="privacy.html">Privacy policy</a> &nbsp; <a href="join.html">Join the team</a></p>
+      <p>Support: support@example.com (placeholder)</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-back" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+  <div class="modal">
+    <h3 id="buyTitle">Buy calls</h3>
+    <p class="sub">Tell us who you are and which days you want calls. Payment runs through a secure checkout in the live version. This demo does not submit or charge anything.</p>
+    <form id="buyForm">
+      <div class="field">
+        <label for="fPkg">Package</label>
+        <select id="fPkg">
+          <option>Lite Week</option>
+          <option selected>Core Week</option>
+          <option>Overtime Week</option>
+          <option>One-Day Trial</option>
+          <option>Backup Seat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fLine">Line</label>
+        <select id="fLine">
+          <option>Main</option>
+          <option>Alternate</option>
+        </select>
+      </div>
+      <div class="field"><label for="fName">Full name</label><input id="fName" required autocomplete="name"></div>
+      <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" type="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="fNpn">National Producer Number (NPN)</label><input id="fNpn" inputmode="numeric"></div>
+      <div class="field">
+        <label>Days you want calls</label>
+        <div class="days">
+          <label><input type="checkbox" checked>Mon</label>
+          <label><input type="checkbox" checked>Tue</label>
+          <label><input type="checkbox" checked>Wed</label>
+          <label><input type="checkbox" checked>Thu</label>
+          <label><input type="checkbox" checked>Fri</label>
+        </div>
+      </div>
+      <p class="form-ok" id="buyOk">Demo only. Nothing was submitted and no card was charged.</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="buyCancel">Cancel</button>
+        <button type="submit" class="btn">Continue to payment</button>
+      </div>
+      <p class="demo-note">First checkout also adds the $50 monthly dialer seat if you do not already hold one.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* Header shadow on scroll */
+  var header = $("#siteHeader");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 8);
+  }, {passive:true});
+
+  /* Theme toggle */
+  var root = document.documentElement;
+  $("#themeToggle").addEventListener("click", function(){
+    root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* Main / Alternate toggle with animated price swap */
+  var pill = $("#modePill"), btnMain = $("#btnMain"), btnAlt = $("#btnAlt"), note = $("#modeNote");
+  function placePill(btn){ pill.style.left = btn.offsetLeft + "px"; pill.style.width = btn.offsetWidth + "px"; }
+  function setMode(mode){
+    var isMain = mode === "main";
+    btnMain.classList.toggle("active", isMain);
+    btnAlt.classList.toggle("active", !isMain);
+    placePill(isMain ? btnMain : btnAlt);
+    note.textContent = isMain
+      ? "Main: our premium line. Your phone rings first."
+      : "Alternate: agency funnel calls, first in line on that queue, at $20 a call.";
+    $$(".swap").forEach(function(el){
+      var val = isMain ? el.getAttribute("data-main") : el.getAttribute("data-alt");
+      if(val === null) return;
+      el.classList.remove("price-flip");
+      void el.offsetWidth;
+      el.textContent = val;
+      el.classList.add("price-flip");
+    });
+    var lineSel = $("#fLine");
+    if(lineSel) lineSel.value = isMain ? "Main" : "Alternate";
+  }
+  btnMain.addEventListener("click", function(){ setMode("main"); });
+  btnAlt.addEventListener("click", function(){ setMode("alt"); });
+  window.addEventListener("resize", function(){ placePill(btnMain.classList.contains("active") ? btnMain : btnAlt); });
+  placePill(btnMain);
+
+  /* Expandable how-it-works panels */
+  $$(".how-toggle").forEach(function(btn){
+    var panel = btn.nextElementSibling;
+    btn.addEventListener("click", function(){
+      var open = btn.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      panel.style.maxHeight = open ? panel.scrollHeight + "px" : "0px";
+    });
+  });
+
+  /* FAQ accordion, built from data so the markup stays small */
+  var faqs = [
+    ["How does the credit work?","Your week lands on your account as credit at the package value. Each billable call draws the per-call price of the line you bought. Very short calls, callbacks from your own clients, and reviewed dead air calls are free. Unused calls convert to credited calls and stay live for 2 weeks. A week starts today when you pay before 10 AM ET, otherwise the next business day, and runs 7 days. A new week bought during a running week starts when that week ends."],
+    ["What are Main and Alternate?","Main is the premium line from our own phone line, first in the ring order, and it is the only line with the Overtime priority boost. Alternate calls come from agency funnels we run; you are first in line on that queue only. Alternate runs at the lower per-call price on every package. On both lines, once you pass your daily count you move to backup. Call counts are never promised on either line."],
+    ["What happens to calls I do not use?","They are not lost. Unused calls convert to credited calls that night and remain yours for 2 weeks from the next day. Your current week is used first. Credited calls cover calls past your daily count, calls after your week ends, and backup calls, and they are valued at the per-call price of the package they came from."],
+    ["Do credited calls expire?","Yes. Each credited call expires 2 weeks after it is credited. Your portal shows your balance. Credited calls hold no cash value and cannot be refunded or moved to another account."],
+    ["What are backup calls?","After your daily first-in-line count, or after your trial calls, you can keep taking calls as backup. Backup calls arrive when every first-in-line agent is busy, so the count varies. A backup call uses a credited call when you hold one; with none available, backup calls on a week are free, and backup calls on a trial day are always free."],
+    ["What are the Lite, Core and Overtime Weeks?","Lite runs up to 35 calls with a daily pick up to 7. Core runs up to 50 calls with a daily pick of 5, 7, 10, 12 or 15. Overtime runs up to 60 calls with the same daily picks, plus priority routing for the first 2 calls a day on Main. All three run 7 days from their start day."],
+    ["Can I pick the days I take calls?","Yes. Choose Monday to Friday days at purchase or any time in the portal. Changes lock at midnight ET for the next day. Days off bring no calls, and your daily count applies on the days you work."],
+    ["Do I get Saturday calls?","Saturday is not a standard call day. The team switches specific Saturdays on. When one runs, calls go 10 AM to 6 PM ET and only to agents holding a Saturday Day for that date, bought in the portal up to 10 AM ET that morning. If a Saturday does not run, a Saturday Day bought for it moves to the next Monday."],
+    ["What is the subscriber streak?","On Main Core and Overtime plans, each consecutive week takes $25 off, up to $100 off from week five onward. Lite Weeks, Alternate weeks and one-off weeks are list price and do not count. Skip a week and the streak resets."],
+    ["What is a backup agent seat?","A seat that only receives overflow when every agent ahead of it is busy, from both lines, at one price. Most overflow lands in peak hours and calls on the seat are free. A seat runs $75 for a day or $375 for a week of 5 business days."],
+    ["What is the dialer seat?","An active dialer seat is required to buy any package: $50 a month per agent, added to a first checkout. It renews monthly from the purchase day. Cancel any time and it runs to the end of the paid month. If it lapses, calls already paid for stay yours, and buying resumes once the seat is active again."],
+    ["What is in an outbound lead?","A person who asked for a life insurance quote and stated the monthly premium they are willing to pay. You receive full name, date of birth, direct phone, email, state, gender and that premium. Your agent calls them. These are not live transfers."],
+    ["When will outbound leads be available?","Outbound leads are coming soon. Pricing shown is planned pricing and nothing is on sale yet. Ordering opens on this page at launch, and the notify form above joins the launch list."],
+    ["How do I cancel a subscription?","There is no contract. A weekly plan renews until you switch it off in your account, which you can do any time. Switching off ends your streak, so a later plan starts again at list price. Credited calls already on your account stay usable until they expire. One-off weeks and lead orders are single payments."]
+  ];
+  var faqList = $("#faqList");
+  faqs.forEach(function(pair){
+    var item = document.createElement("div");
+    item.className = "faq-item";
+    var q = document.createElement("button");
+    q.className = "faq-q";
+    q.innerHTML = "<span></span><span class=\"pm\">+</span>";
+    q.firstChild.textContent = pair[0];
+    var a = document.createElement("div");
+    a.className = "faq-a";
+    var p = document.createElement("p");
+    p.textContent = pair[1];
+    a.appendChild(p);
+    q.addEventListener("click", function(){
+      var wasOpen = item.classList.contains("open");
+      $$(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.maxHeight = "0px";
+      });
+      if(!wasOpen){
+        item.classList.add("open");
+        a.style.maxHeight = a.scrollHeight + "px";
+      }
+    });
+    item.appendChild(q);
+    item.appendChild(a);
+    faqList.appendChild(item);
+  });
+
+  /* Scroll reveals */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  $$(".rv").forEach(function(el){ io.observe(el); });
+
+  /* Streak fill and count-up */
+  var counted = false;
+  var sio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting || counted) return;
+      counted = true;
+      $("#streakFill").style.width = "100%";
+      $$(".count").forEach(function(el){
+        var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+        var start = null;
+        function step(ts){
+          if(!start) start = ts;
+          var p = Math.min((ts - start) / 1400, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased);
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      sio.disconnect();
+    });
+  }, {threshold:.3});
+  sio.observe($("#streak"));
+
+  /* Checkout modal */
+  var modal = $("#buyModal");
+  function openBuy(pkg){
+    if(pkg) $("#fPkg").value = pkg;
+    $("#buyOk").style.display = "none";
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeBuy(){
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  $$("[data-buy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openBuy(btn.getAttribute("data-buy")); });
+  });
+  $("#buyCancel").addEventListener("click", closeBuy);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeBuy(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeBuy(); });
+  $("#buyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    $("#buyOk").style.display = "block";
+  });
+
+  /* Notify form */
+  $("#notifyForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    $("#notifyOk").style.display = "block";
+    this.reset();
+  });
+})();
+</script>
+</body>
+</html>
