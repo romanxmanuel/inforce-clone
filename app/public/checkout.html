@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test checkout | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="center-box">
+  <div class="logo">VTR <span>LEADS</span></div>
+  <p class="muted">Checkout</p>
+  <div class="testmode">TEST MODE. No real payment is processed and no card is charged. This page stands in for the Stripe hosted checkout; set STRIPE_SECRET_KEY to switch to real Stripe.</div>
+  <div id="msg"></div>
+  <div class="card">
+    <h2 id="item-name" style="margin-top:0">Loading...</h2>
+    <table>
+      <tr><td class="muted">List price</td><td style="text-align:right" id="row-list"></td></tr>
+      <tr id="tr-promo" style="display:none"><td class="muted">Promo discount</td><td style="text-align:right" id="row-promo"></td></tr>
+      <tr id="tr-streak" style="display:none"><td class="muted">Subscriber streak</td><td style="text-align:right" id="row-streak"></td></tr>
+      <tr><td><strong>Due today</strong></td><td style="text-align:right"><strong id="row-due"></strong></td></tr>
+    </table>
+    <label for="card">Card number</label>
+    <input id="card" value="4242 4242 4242 4242" autocomplete="cc-number">
+    <div style="display:flex;gap:10px">
+      <div style="flex:1"><label for="exp">Expiration</label><input id="exp" value="12 / 34"></div>
+      <div style="flex:1"><label for="cvc">Security code</label><input id="cvc" value="424"></div>
+    </div>
+    <label for="cname">Name on card</label>
+    <input id="cname" value="Test Agent">
+    <p class="small muted">Test cards: 4242... pays. A number ending in 0002 declines, so you can see the failure path.</p>
+    <p><button class="btn" id="btn-pay" style="width:100%">Pay</button></p>
+    <p><a href="/app#billing">Back to billing</a></p>
+  </div>
+</div>
+<script>
+const id = location.pathname.split('/').pop();
+const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+const msg = html => document.getElementById('msg').innerHTML = html ? `<div class="err">${html}</div>` : '';
+(async () => {
+  const r = await fetch(`/api/billing/checkout-session/${id}`);
+  const data = await r.json();
+  if (!r.ok) { msg(data.error); return; }
+  const { session: cs, catalog } = data;
+  document.getElementById('item-name').textContent = catalog.name + (cs.mode === 'subscribe' ? ' (weekly subscription)' : '');
+  document.getElementById('row-list').textContent = money(cs.list_cents);
+  if (cs.discount_cents) { document.getElementById('tr-promo').style.display = ''; document.getElementById('row-promo').textContent = '-' + money(cs.discount_cents) + (cs.promo_code ? ` (${cs.promo_code})` : ''); }
+  if (cs.streak_cents) { document.getElementById('tr-streak').style.display = ''; document.getElementById('row-streak').textContent = '-' + money(cs.streak_cents); }
+  document.getElementById('row-due').textContent = money(cs.amount_cents);
+  document.getElementById('btn-pay').textContent = 'Pay ' + money(cs.amount_cents);
+  if (cs.status === 'paid') { msg(''); document.getElementById('btn-pay').disabled = true; document.getElementById('btn-pay').textContent = 'Already paid'; }
+})();
+document.getElementById('btn-pay').addEventListener('click', async () => {
+  msg('');
+  const r = await fetch(`/api/billing/checkout-session/${id}/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ card_number: document.getElementById('card').value }) });
+  const data = await r.json();
+  if (!r.ok) return msg(data.error || 'Payment failed');
+  location.href = '/app#billing';
+});
+</script>
+</body>
+</html>

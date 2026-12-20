@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev inbox | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="logo" style="margin-top:24px">DEV <span>INBOX</span></div>
+  <p class="muted">This app has no mail server. Every email it "sends" (sign-in codes today) lands here instead. A real mail provider replaces this page in production; see DEPLOY.md.</p>
+  <p><button class="btn secondary" onclick="load()">Refresh</button> <a href="/">Back to sign in</a></p>
+  <div id="list"></div>
+</div>
+<script>
+async function load() {
+  const r = await fetch('/api/auth/dev/inbox');
+  const data = await r.json();
+  document.getElementById('list').innerHTML = data.messages.length ? data.messages.map(m => `
+    <div class="card">
+      <div class="small muted">${new Date(m.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET &nbsp;|&nbsp; To: ${m.to_email}</div>
+      <h3 style="margin:6px 0">${m.subject}</h3>
+      <div>${m.body}</div>
+    </div>`).join('') : '<div class="card">No mail yet. Request a sign-in code and it will show up here.</div>';
+}
+load();
+</script>
+</body>
+</html>

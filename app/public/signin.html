@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="center-box">
+  <div class="logo">VTR <span>LEADS</span></div>
+  <p class="muted">Agent portal</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Welcome back</h2>
+    <p class="muted small">Sign in to your account with your email. We email you a 6-digit code, no password.</p>
+    <div id="msg"></div>
+
+    <div id="step-email">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <div id="signup-fields" style="display:none">
+        <label for="name">Your name (new accounts)</label>
+        <input id="name" type="text" autocomplete="name" placeholder="Full name">
+        <label for="phone">Phone</label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+        <label for="npn">NPN (optional)</label>
+        <input id="npn" type="text" placeholder="National Producer Number">
+      </div>
+      <p><button class="btn" id="btn-code" style="width:100%">Email me a sign-in code</button></p>
+      <p class="small muted"><a href="#" id="toggle-signup">New here? Add your name and phone</a></p>
+    </div>
+
+    <div id="step-code" style="display:none">
+      <label for="code">6-digit code</label>
+      <div class="code-row"><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div>
+      <p><button class="btn" id="btn-verify" style="width:100%">Sign in</button></p>
+      <p class="small muted">Dev build: there is no mail server, so your code is on the <a href="/inbox" target="_blank">dev inbox page</a>.</p>
+    </div>
+  </div>
+  <p class="small muted" style="text-align:center">Questions? Email support@vtr.example</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+function showMsg(html, ok) { $('msg').innerHTML = html ? `<div class="${ok ? 'ok' : 'err'}">${html}</div>` : ''; }
+$('toggle-signup').addEventListener('click', e => {
+  e.preventDefault();
+  const f = $('signup-fields');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+});
+$('btn-code').addEventListener('click', async () => {
+  showMsg('');
+  const body = { email: $('email').value.trim(), name: $('name').value.trim(), phone: $('phone').value.trim(), npn: $('npn').value.trim() };
+  const r = await fetch('/api/auth/request-code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) return showMsg(data.error || 'Something went wrong');
+  $('step-email').style.display = 'none';
+  $('step-code').style.display = 'block';
+  showMsg('Code sent. In this dev build, read it on the dev inbox page (linked below).', true);
+  $('code').focus();
+});
+$('btn-verify').addEventListener('click', async () => {
+  showMsg('');
+  const r = await fetch('/api/auth/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('email').value.trim(), code: $('code').value.trim() }) });
+  const data = await r.json();
+  if (!r.ok) return showMsg(data.error || 'Something went wrong');
+  location.href = '/app';
+});
+$('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-verify').click(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">VTR <span>LEADS</span> ADMIN</div>
+  <span style="margin-left:auto"><a href="/app">Back to portal</a></span>
+</div>
+<div class="wrap">
+  <div id="msg"></div>
+  <div class="stat-grid" id="totals"></div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Call delivery simulator</h3>
+    <p class="small muted">Delivers a call to the highest-priority eligible agent: Available, on a call day, under the daily cap, with call balance. Priority is least DND time today first.</p>
+    <p>
+      <button class="btn" id="btn-sim">Simulate inbound call</button>
+      <button class="btn secondary" id="btn-trickle">Trickle: off</button>
+    </p>
+    <div id="sim-out" class="small"></div>
+    <h4>Eligible right now</h4>
+    <div id="eligible"></div>
+  </div>
+
+  <h2>Agents</h2>
+  <div class="card" style="padding:0;overflow-x:auto">
+    <table id="users-table">
+      <thead><tr><th>Agent</th><th>Status</th><th>DND today</th><th>Days</th><th>Cap/day</th><th>Calls today</th><th>Balance</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Add credit by hand</h3>
+    <p class="small muted">Hand-added credit expires 14 days after it is added (the portal rule from the Dec 2026 terms).</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+      <div style="min-width:220px"><label>Agent</label><select id="grant-user"></select></div>
+      <div><label>Calls</label><input id="grant-amount" type="number" min="1" value="1" style="width:110px"></div>
+      <div style="flex:1;min-width:200px"><label>Note</label><input id="grant-note" placeholder="Refund for a call"></div>
+      <button class="btn" id="btn-grant">Add credit</button>
+    </div>
+    <div id="grant-out" class="small" style="margin-top:8px"></div>
+  </div>
+
+  <h2>Purchases</h2>
+  <div class="card" style="padding:0;overflow-x:auto">
+    <table id="purchases-table">
+      <thead><tr><th>Date</th><th>Agent</th><th>Item</th><th>Mode</th><th>Amount</th><th>Provider</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>Catalog</h2>
+  <p class="small muted">Prices are data, not code. Edits apply to new checkouts immediately.</p>
+  <div class="card" style="padding:0;overflow-x:auto">
+    <table id="catalog-table">
+      <thead><tr><th>Item</th><th>Kind</th><th>Price ($)</th><th>Calls</th><th>Per-day max</th><th>Streak</th><th>Active</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2>Promo codes</h2>
+  <div class="card">
+    <div id="promo-list"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-top:10px">
+      <div><label>Code</label><input id="promo-code" style="width:150px"></div>
+      <div><label>Kind</label><select id="promo-kind" style="width:130px"><option value="fixed">Fixed cents</option><option value="percent">Percent</option></select></div>
+      <div><label>Value</label><input id="promo-value" type="number" style="width:110px"></div>
+      <button class="btn secondary" id="btn-promo-add">Add promo</button>
+    </div>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+async function api(path, opts = {}) {
+  const r = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+function note(html, ok = true) { $('#msg').innerHTML = html ? `<div class="${ok ? 'ok' : 'err'}">${html}</div>` : ''; }
+
+async function loadOverview() {
+  const o = await api('/api/admin/overview');
+  $('#totals').innerHTML = [
+    [o.totals.users, 'agents'], [o.totals.calls, 'calls delivered'],
+    [money(o.totals.revenue_cents), 'revenue (paid)'], [o.totals.open_checkouts, 'open checkouts']
+  ].map(([n, l]) => `<div class="stat-card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`).join('');
+  $('#btn-trickle').textContent = 'Trickle: ' + (o.trickle ? 'on (a call every ~45s)' : 'off');
+  $('#eligible').innerHTML = o.eligible.length
+    ? o.eligible.map(e => `<span class="badge green">${esc(e.name)}: ${e.calls_today} today, DND ${e.dnd_minutes}m, balance ${e.balance}</span>`).join(' ')
+    : '<span class="muted">Nobody is eligible right now. An agent must be Available, on a call day, under cap, with balance.</span>';
+}
+async function loadUsers() {
+  const data = await api('/api/admin/users');
+  $('#users-table tbody').innerHTML = data.users.map(u => `
+    <tr><td><strong>${esc(u.name)}</strong><div class="small muted">${esc(u.email)} (${u.role})</div></td>
+    <td><span class="badge ${u.status === 'available' ? 'green' : 'yellow'}">${u.status === 'available' ? 'Available' : 'Do not disturb'}</span></td>
+    <td>${u.dnd_minutes_today} min</td><td>${esc(u.days)}</td><td>${u.calls_per_day}</td><td>${u.calls_today}</td><td>${u.balance}</td>
+    <td><button class="btn secondary" data-sim-user="${u.id}">Ring</button></td></tr>`).join('');
+  $('#grant-user').innerHTML = data.users.map(u => `<option value="${u.id}">${esc(u.name)} (${esc(u.email)})</option>`).join('');
+  document.querySelectorAll('[data-sim-user]').forEach(b => b.addEventListener('click', () => simulate(Number(b.dataset.simUser))));
+}
+async function loadPurchases() {
+  const data = await api('/api/admin/purchases');
+  $('#purchases-table tbody').innerHTML = data.purchases.map(p => `
+    <tr><td>${new Date(p.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' })}</td>
+    <td>${esc(p.user_name)}</td><td>${esc(p.label)}</td><td>${p.mode}</td><td>${money(p.amount_cents)}</td>
+    <td>${esc(p.provider)}${p.discount_cents ? `<div class="small muted">-${money(p.discount_cents)} promo</div>` : ''}${p.streak_cents ? `<div class="small muted">-${money(p.streak_cents)} streak</div>` : ''}</td>
+    <td><span class="badge green">${esc(p.status)}</span></td></tr>`).join('') || '<tr><td colspan="7" class="muted">No purchases yet.</td></tr>';
+}
+async function loadCatalog() {
+  const data = await api('/api/admin/catalog');
+  $('#catalog-table tbody').innerHTML = data.items.map(c => `
+    <tr data-cat="${c.id}">
+      <td><input data-f="name" value="${esc(c.name)}" style="min-width:170px"></td>
+      <td>${c.kind}</td>
+      <td><input data-f="price" type="number" step="0.01" value="${(c.price_cents / 100).toFixed(2)}" style="width:110px"></td>
+      <td><input data-f="calls" type="number" value="${c.calls_included}" style="width:80px"></td>
+      <td><input data-f="perday" type="number" value="${c.per_day_max ?? ''}" style="width:80px"></td>
+      <td><input data-f="streak" type="checkbox" ${c.streak_eligible ? 'checked' : ''} style="width:auto"></td>
+      <td><input data-f="active" type="checkbox" ${c.active ? 'checked' : ''} style="width:auto"></td>
+      <td><button class="btn secondary" data-save-cat="${c.id}">Save</button></td>
+    </tr>`).join('');
+  document.querySelectorAll('[data-save-cat]').forEach(b => b.addEventListener('click', async () => {
+    const tr = b.closest('tr');
+    const get = f => tr.querySelector(`[data-f="${f}"]`);
+    try {
+      await api(`/api/admin/catalog/${b.dataset.saveCat}`, { method: 'PATCH', body: JSON.stringify({
+        name: get('name').value,
+        price_cents: Math.round(Number(get('price').value) * 100),
+        calls_included: Number(get('calls').value),
+        per_day_max: get('perday').value === '' ? null : Number(get('perday').value),
+        streak_eligible: get('streak').checked, active: get('active').checked
+      }) });
+      note(`Catalog item ${b.dataset.saveCat} saved.`);
+    } catch (e) { note(e.message, false); }
+  }));
+}
+async function loadPromos() {
+  const data = await api('/api/admin/promos');
+  $('#promo-list').innerHTML = data.promos.map(p => `<p style="margin:4px 0"><strong>${esc(p.code)}</strong> &nbsp;${p.kind === 'percent' ? p.value + '% off' : money(p.value) + ' off'} &nbsp;<span class="muted small">used ${p.uses}${p.max_uses ? ' of ' + p.max_uses : ''} times, ${p.active ? 'active' : 'inactive'}</span></p>`).join('') || '<p class="muted">No promos.</p>';
+}
+async function simulate(agentId) {
+  try {
+    const out = await api('/api/admin/simulate', { method: 'POST', body: JSON.stringify(agentId ? { agent_id: agentId } : {}) });
+    $('#sim-out').innerHTML = `<span style="color:#a9e5b8">Delivered:</span> ${esc(out.call.product)}, ${out.call.age}, ${out.call.state} (${out.call.source}) to <strong>${esc(out.agent.name)}</strong>.`;
+    refresh();
+  } catch (e) { $('#sim-out').innerHTML = `<span style="color:#ffb4a8">${esc(e.message)}</span>`; }
+}
+$('#btn-sim').addEventListener('click', () => simulate(null));
+$('#btn-trickle').addEventListener('click', async () => {
+  const o = await api('/api/admin/overview');
+  await api('/api/admin/trickle', { method: 'POST', body: JSON.stringify({ on: !o.trickle }) });
+  loadOverview();
+});
+$('#btn-grant').addEventListener('click', async () => {
+  try {
+    const out = await api('/api/admin/grant', { method: 'POST', body: JSON.stringify({
+      user_id: Number($('#grant-user').value), amount: Number($('#grant-amount').value), note: $('#grant-note').value
+    }) });
+    $('#grant-out').innerHTML = `<span style="color:#a9e5b8">Added. New balance ${out.balance}. Expires ${new Date(out.expires_at).toLocaleDateString('en-US', { timeZone: 'America/New_York' })}.</span>`;
+    refresh();
+  } catch (e) { $('#grant-out').innerHTML = `<span style="color:#ffb4a8">${esc(e.message)}</span>`; }
+});
+$('#btn-promo-add').addEventListener('click', async () => {
+  try {
+    await api('/api/admin/promos', { method: 'POST', body: JSON.stringify({ code: $('#promo-code').value, kind: $('#promo-kind').value, value: Number($('#promo-value').value) }) });
+    note('Promo added.'); loadPromos();
+  } catch (e) { note(e.message, false); }
+});
+function refresh() { loadOverview(); loadUsers(); loadPurchases(); }
+refresh(); loadCatalog(); loadPromos();
+</script>
+</body>
+</html>

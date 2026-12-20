@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="center-box">
+  <div class="logo">VTR <span>LEADS</span></div>
+  <div class="card" id="receipt"><p class="muted">Loading receipt...</p></div>
+  <p class="noprint"><button class="btn" onclick="window.print()">Print receipt</button> <a href="/app#billing">Back to billing</a></p>
+</div>
+<script>
+const id = location.pathname.split('/').pop();
+const money = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2 });
+(async () => {
+  const r = await fetch(`/api/billing/invoice/${id}`);
+  const data = await r.json();
+  const el = document.getElementById('receipt');
+  if (!r.ok) { el.innerHTML = '<p>Invoice not found.</p>'; return; }
+  const i = data.invoice;
+  el.innerHTML = `
+    <h2 style="margin-top:0">Receipt ${i.number}</h2>
+    <table>
+      <tr><td class="muted">Billed to</td><td>${i.user_name} (${i.user_email})</td></tr>
+      <tr><td class="muted">Description</td><td>${i.description}</td></tr>
+      <tr><td class="muted">Date</td><td>${new Date(i.created_at).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET</td></tr>
+      <tr><td class="muted">Status</td><td>Paid (test mode)</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>${money(i.amount_cents)}</strong></td></tr>
+    </table>
+    <p class="small muted">VTR Leads. Questions? Email support@vtr.example</p>`;
+})();
+</script>
+</body>
+</html>

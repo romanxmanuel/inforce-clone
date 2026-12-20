@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal | VTR Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">VTR <span>LEADS</span></div>
+  <span class="badge yellow" id="paymode">TEST MODE</span>
+  <button class="status-btn" id="status-btn"><span class="dot yellow" id="status-dot"></span><span id="status-text">Do not disturb</span></button>
+</div>
+
+<div class="wrap">
+  <!-- STATS -->
+  <section class="page" id="page-stats">
+    <h1>Stats</h1>
+    <p class="muted small">Eastern time</p>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn secondary" id="wk-prev">&larr;</button>
+      <strong id="wk-label">Week of ...</strong>
+      <button class="btn secondary" id="wk-next">&rarr;</button>
+      <span class="muted small" id="dnd-note"></span>
+    </div>
+    <div id="nocalls"></div>
+    <div class="stat-grid" id="stat-cards"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Your week</h3>
+        <div class="seg"><button id="view-chart" class="active">Chart</button><button id="view-table">Table</button></div>
+      </div>
+      <div id="chart" class="bars"></div>
+      <div id="chart-table" style="display:none"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Sales</h3>
+      <div id="sales-line" style="font-size:18px"></div>
+      <p><a href="#credit" data-nav="credit">See every call you used</a></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Your days</h3>
+      <p id="your-days"></p>
+      <p class="small muted">Call within the first 15 minutes; after 2 hours a call goes to the next agent. Review recordings only if you miss the call. No calls on Sundays.</p>
+    </div>
+  </section>
+
+  <!-- CALLS -->
+  <section class="page" id="page-calls">
+    <h1>Calls</h1>
+    <p class="muted small">Eastern time</p>
+    <div class="seg" id="range-seg">
+      <button data-range="today">Today</button>
+      <button data-range="week" class="active">This week</button>
+      <button data-range="last-week">Last week</button>
+      <button data-range="custom">Custom</button>
+    </div>
+    <span id="custom-range" style="display:none;margin-left:8px">
+      <input type="date" id="from" style="width:auto"> <input type="date" id="to" style="width:auto">
+      <button class="btn secondary" id="custom-go">Go</button>
+    </span>
+    <div class="stat-grid" id="call-cards"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+      <div><label>Show calls</label>
+        <div class="seg" id="show-seg">
+          <button data-show="all" class="active">All</button>
+          <button data-show="answered">Answered</button>
+          <button data-show="sold">Sold</button>
+          <button data-show="google">From Google ad</button>
+        </div>
+      </div>
+      <div style="min-width:200px"><label for="outcome-filter">Outcome</label><select id="outcome-filter"></select></div>
+      <div><button class="btn" id="btn-simulate">Simulate an inbound call to me</button></div>
+    </div>
+    <div id="calls-msg"></div>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table id="calls-table">
+        <thead><tr><th>#</th><th>Call</th><th>When (ET)</th><th>Outcome</th><th>AP</th><th>Recording</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="small muted" id="calls-count"></p>
+  </section>
+
+  <!-- CREDIT -->
+  <section class="page" id="page-credit">
+    <h1>Credit</h1>
+    <p class="muted small">Eastern time. Your first calls are covered by your call balance; every delivered call uses one unit. Credit we add by hand expires 14 days after it is added.</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="credit-balance">-</div><div class="lbl">call balance left</div></div>
+    </div>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table id="credit-table">
+        <thead><tr><th>Credit</th><th>Added</th><th>Used</th><th>Expires</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h2>Purchase history</h2>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table id="purchase-table">
+        <thead><tr><th>Purchase</th><th>Cost</th><th>Status</th><th>Date paid</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BILLING -->
+  <section class="page" id="page-billing">
+    <h1>Billing</h1>
+    <p class="muted">Buy your next week here, $30 a call. <span id="billing-paynote">Pay by card through the test checkout.</span></p>
+    <div id="billing-msg"></div>
+    <div class="card" id="seat-card"></div>
+    <div class="card">
+      <h3 style="margin-top:0">Your plan</h3>
+      <div id="your-plan"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Buy calls</h3>
+      <p class="small muted">Weekly renews until you cancel. One week is paid once. Unused calls are kept for 2 weeks.</p>
+      <label>Line</label>
+      <div class="seg"><button class="active">Main, our top line, first to ring</button><button disabled title="Coming soon">Alternate, coming soon</button></div>
+      <label>Days you take calls (saved to your Settings once payment goes through)</label>
+      <div class="daychecks" id="buy-days"></div>
+      <label for="promo">Have a code?</label>
+      <div style="display:flex;gap:8px"><input id="promo" placeholder="Promo code" style="max-width:240px"><button class="btn secondary" id="btn-promo">Apply</button></div>
+      <div id="promo-note" class="small" style="margin-top:6px"></div>
+    </div>
+    <div class="pkg-grid" id="pkg-grid"></div>
+    <h2>Invoices</h2>
+    <div class="card" style="padding:0;overflow-x:auto">
+      <table id="invoice-table">
+        <thead><tr><th>Date</th><th>Description</th><th>Total</th><th>Status</th><th>Receipt</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MORE / SETTINGS -->
+  <section class="page" id="page-more">
+    <h1>More</h1>
+    <div class="card">
+      <h3 style="margin-top:0">Settings</h3>
+      <div id="settings-msg"></div>
+      <label for="f-name">Your name</label><input id="f-name">
+      <label for="f-email">Your email (sign-in and receipts)</label><input id="f-email" disabled>
+      <label for="f-phone">Your phone</label><input id="f-phone">
+      <label for="f-npn">NPN</label><input id="f-npn">
+      <label>Your days</label>
+      <div class="daychecks" id="set-days"></div>
+      <label for="f-perday">Calls a day</label>
+      <select id="f-perday" style="max-width:200px"><option>5</option><option>7</option><option>10</option><option>12</option><option>15</option></select>
+      <p class="small muted">We call you first, then connect you to the caller. Changes to days start tomorrow. No calls on Sunday. Saturday runs only with a Saturday Day.</p>
+      <p><button class="btn" id="btn-save-settings">Save changes</button></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Message us</h3>
+      <p class="small muted">We reply by email. Please do not include client names or phone numbers.</p>
+      <textarea id="msg-text" rows="3" placeholder="How can we help?"></textarea>
+      <p><button class="btn secondary" id="btn-msg">Send</button> <span id="msg-note" class="small"></span></p>
+    </div>
+    <div class="card">
+      <p id="signed-in-as" class="muted"></p>
+      <p><a href="/admin" id="admin-link" style="display:none">Admin panel</a></p>
+      <p><button class="btn danger" id="btn-signout">Sign out</button></p>
+    </div>
+  </section>
+</div>
+
+<nav class="bottomnav">
+  <button data-nav="stats">Stats</button>
+  <button data-nav="calls">Calls</button>
+  <button data-nav="credit">Credit</button>
+  <button data-nav="billing">Billing</button>
+  <button data-nav="more">More</button>
+</nav>
+
+<dialog id="rec-dialog">
+  <div class="dialog-body">
+    <h3 style="margin-top:0">Call recording</h3>
+    <div id="rec-body"></div>
+    <p><button class="btn secondary" onclick="document.getElementById('rec-dialog').close()">Close</button></p>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
