@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent portal | VTR Leads</title>
+<meta name="description" content="Demo agent portal for VTR Leads: stats, calls, credit, billing and settings. Placeholder demo data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="row">
+      <a class="logo" href="app.html">VTR <span>Leads</span><small>Powered by Eterna</small></a>
+      <span class="demo-badge">Demo</span>
+      <button class="status-btn" id="statusBtn" type="button" title="Toggle your availability">
+        <span class="status-dot"></span><span id="statusLabel">Available</span>
+      </button>
+    </div>
+    <div class="dnd-meter">
+      <div class="track"><div class="fill" id="dndFill" style="width:12%"></div></div>
+      <p id="dndText">Do not disturb time this week: <b>1h 20m</b>. Less DND time means higher call priority.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ STATS ============ -->
+    <section class="view" id="view-stats">
+      <p class="eyebrow">Stats</p>
+      <h2>Your week</h2>
+      <p class="sub">All times Eastern. Demo data, seeded from a sample week shape.</p>
+
+      <div class="weekbar">
+        <button class="navbtn" id="wkPrev" type="button">&#9664; Prev</button>
+        <span class="wk" id="wkLabel">Week of Mon 12/14</span>
+        <button class="navbtn" id="wkNext" type="button">Next &#9654;</button>
+      </div>
+
+      <div class="statgrid five" id="statsCards">
+        <div class="stat"><div class="num" data-stat="calls">0</div><div class="lbl">Calls</div></div>
+        <div class="stat"><div class="num" data-stat="answered">0</div><div class="lbl">Answered</div></div>
+        <div class="stat"><div class="num" data-stat="billable">0</div><div class="lbl">Billable</div></div>
+        <div class="stat gold"><div class="num" data-stat="sold">0</div><div class="lbl">Sold</div></div>
+        <div class="stat gold"><div class="num" data-stat="pct">0%</div><div class="lbl">Sales %</div></div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0">Calls by day</h3>
+          <div class="seg" role="tablist" aria-label="Chart or table">
+            <button id="segChart" class="active" type="button">Chart</button>
+            <button id="segTable" type="button">Table</button>
+          </div>
+        </div>
+        <div id="chartWrap">
+          <div class="chart" id="dayChart"></div>
+        </div>
+        <div id="chartTableWrap" style="display:none">
+          <div class="tblwrap">
+            <table>
+              <thead><tr><th>Day</th><th>Received</th><th>Answered</th><th>Billable</th></tr></thead>
+              <tbody id="dayTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Sales this week</h3>
+        <div class="rowline"><span>AP this week</span><b id="apWeek">$0.00</b></div>
+        <div class="rowline"><span>Deals sold</span><b id="dealsWeek">0</b></div>
+        <div class="rowline"><span>You used this week</span><b id="usedWeek">0 calls, $0</b></div>
+        <p class="hint" style="margin-top:10px">Every call carries its details and a recording. Call back within 15 minutes for the best close rate; after 2 hours the caller moves to the next agent. <a href="#" data-goto="credit">See every call you used</a></p>
+      </div>
+
+      <div class="panel">
+        <h3>Your days</h3>
+        <div id="yourDays"></div>
+        <p class="hint" style="margin-top:10px">No calls on Sundays. Change your days any time in <a href="#" data-goto="settings">Settings</a>; changes start tomorrow.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Working tips</h3>
+        <div class="rowline"><span>On a miss</span><b>Review the recording, not the whole day</b></div>
+        <div class="rowline"><span>Steady weeks</span><b>A weekly plan keeps your streak discount growing</b></div>
+        <div class="rowline"><span>Saturday</span><b>Only with a Saturday Day, on Saturdays we switch on</b></div>
+      </div>
+    </section>
+
+    <!-- ============ CALLS ============ -->
+    <section class="view" id="view-calls">
+      <p class="eyebrow">Calls</p>
+      <h2>Your calls</h2>
+      <p class="sub">Demo call log. Set an outcome and AP on any row; your edits save in this browser.</p>
+
+      <div class="rangebar" id="rangeBar">
+        <button type="button" data-range="today">Today</button>
+        <button type="button" data-range="week" class="active">This week</button>
+        <button type="button" data-range="last">Last week</button>
+        <button type="button" data-range="custom">Custom</button>
+      </div>
+      <div class="custom-range" id="customRange">
+        <input type="date" id="custFrom" value="2026-12-14">
+        <span style="color:var(--muted)">to</span>
+        <input type="date" id="custTo" value="2026-12-18">
+        <button class="btn gold sm" id="custApply" type="button">Apply</button>
+      </div>
+
+      <div class="statgrid five" id="callSummary">
+        <button class="stat sel" type="button" data-filter="all"><div class="num" data-cstat="calls">0</div><div class="lbl">Calls</div></button>
+        <button class="stat" type="button" data-filter="answered"><div class="num" data-cstat="answered">0</div><div class="lbl">Answered</div></button>
+        <button class="stat" type="button" data-filter="billable"><div class="num" data-cstat="billable">0</div><div class="lbl">Billable</div></button>
+        <button class="stat" type="button" data-filter="sold"><div class="num" data-cstat="sold">0</div><div class="lbl">Sold</div></button>
+        <div class="stat"><div class="num" data-cstat="pct">0%</div><div class="lbl">Sales %</div></div>
+      </div>
+
+      <div class="filterrow">
+        <label for="outcomeFilter">Outcome</label>
+        <select id="outcomeFilter">
+          <option value="all">All outcomes</option>
+        </select>
+        <span class="hint" id="callsCount" style="color:var(--muted);font-size:.9rem"></span>
+      </div>
+
+      <div class="panel" style="padding:8px 14px">
+        <div class="tblwrap">
+          <table>
+            <thead><tr>
+              <th>Call</th><th>Outcome</th><th>AP</th><th>Rec</th><th></th>
+            </tr></thead>
+            <tbody id="callsBody"></tbody>
+          </table>
+        </div>
+        <p class="empty-note" id="callsEmpty" style="display:none">No calls match this view. Try a wider range or a different filter.</p>
+      </div>
+    </section>
+
+    <!-- ============ CREDIT ============ -->
+    <section class="view" id="view-credit">
+      <p class="eyebrow">Credit</p>
+      <h2>Your credit</h2>
+      <p class="sub">The first calls of your week come out of credit. Added credit expires 14 days after it is added.</p>
+
+      <div class="statgrid">
+        <div class="stat gold"><div class="num">1</div><div class="lbl">Credit left (calls)</div></div>
+        <div class="stat"><div class="num">$30</div><div class="lbl">Worth, at $30 a call</div></div>
+        <div class="stat"><div class="num">12/30</div><div class="lbl">Next expiry</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>Credit detail</h3>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Credit</th><th>Added</th><th>Used</th><th>Expires</th><th>Status</th><th>Used in</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><b>1 call</b></td><td>Wed 12/16</td><td>0</td><td>Tue 12/30</td>
+                <td><span class="pill-status avail">Available</span></td><td class="meta">Not used yet</td>
+              </tr>
+              <tr>
+                <td><b>1 call</b></td><td>Mon 12/08</td><td>1</td><td>Mon 12/22</td>
+                <td><span class="pill-status used">Used</span></td><td class="meta">Week of 12/14</td>
+              </tr>
+              <tr>
+                <td><b>2 calls</b></td><td>Mon 12/01</td><td>2</td><td>Mon 12/15</td>
+                <td><span class="pill-status used">Used</span></td><td class="meta">Week of 12/07</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:10px">Credited calls hold no cash value and cannot be moved to another account. Demo figures.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Purchase history</h3>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Week</th><th>Cost</th><th>Status</th><th>Date paid</th></tr></thead>
+            <tbody>
+              <tr><td>Week of Mon 12/14</td><td>$420</td><td><span class="pill-status avail">Paid</span></td><td>Tue 12/15</td></tr>
+              <tr><td>Week of Mon 12/07</td><td>$270</td><td><span class="pill-status avail">Paid</span></td><td>Mon 12/08</td></tr>
+              <tr><td>Week of Mon 11/30</td><td>$390</td><td><span class="pill-status avail">Paid</span></td><td>Tue 12/01</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BILLING ============ -->
+    <section class="view" id="view-billing">
+      <p class="eyebrow">Billing</p>
+      <h2>Buy your next week</h2>
+      <p class="sub">Portal price is $30 a call on the Main line. Demo checkout: nothing is charged and nothing is submitted.</p>
+
+      <div class="panel">
+        <h3>Dialer seat</h3>
+        <div class="rowline"><span>Seat price</span><b>$50 / month</b></div>
+        <div class="rowline"><span>Status</span><b style="color:var(--green)">Active</b></div>
+        <div class="rowline"><span>Renews</span><b>Mon 12/21</b></div>
+        <div style="margin-top:12px">
+          <button class="btn ghost sm" id="cancelSeatBtn" type="button">Cancel at end of month</button>
+        </div>
+        <p class="form-ok" id="seatNote">Demo only. In the live portal this sets the seat to cancel at the end of the paid month.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Promo code</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="promoInput" placeholder="Enter a promo code" style="flex:1;min-width:180px">
+          <button class="btn gold sm" id="promoBtn" type="button">Apply</button>
+        </div>
+        <p class="form-ok" id="promoNote">Demo only. Promo codes are checked at checkout in the live portal.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Your line</h3>
+        <div class="radio-line">
+          <label>
+            <input type="radio" name="line" value="Main" checked>
+            <span><span class="rt">Main</span><br><span class="rd">Top line. Your phone rings first, $30 a call in the portal.</span></span>
+          </label>
+          <label class="off">
+            <input type="radio" name="line" value="Alternate" disabled>
+            <span><span class="rt">Alternate</span><br><span class="rd">Coming soon in the portal.</span></span>
+          </label>
+        </div>
+        <h3 style="margin-top:20px">Days you take calls</h3>
+        <div class="days" id="billingDays">
+          <label><input type="checkbox" value="Mon" checked>Mon</label>
+          <label><input type="checkbox" value="Tue" checked>Tue</label>
+          <label><input type="checkbox" value="Wed" checked>Wed</label>
+          <label><input type="checkbox" value="Thu" checked>Thu</label>
+          <label><input type="checkbox" value="Fri" checked>Fri</label>
+        </div>
+        <p class="hint" style="margin-top:10px">Saved to your settings after payment. No Sunday calls, and week calls are not used on Saturday.</p>
+      </div>
+
+      <div id="pkgList"></div>
+
+      <div class="panel">
+        <h3>Invoices</h3>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th>Total</th><th>Status</th><th>Receipt</th></tr></thead>
+            <tbody>
+              <tr><td>Tue 12/15</td><td>Week of 12/14 calls, 14 at $30</td><td>$420.00</td><td><span class="pill-status avail">Paid</span></td><td><a href="#" class="receipt-link">View</a></td></tr>
+              <tr><td>Mon 12/08</td><td>Week of 12/07 calls, 9 at $30</td><td>$270.00</td><td><span class="pill-status avail">Paid</span></td><td><a href="#" class="receipt-link">View</a></td></tr>
+              <tr><td>Tue 12/01</td><td>Dialer seat, December</td><td>$50.00</td><td><span class="pill-status avail">Paid</span></td><td><a href="#" class="receipt-link">View</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint" style="margin-top:10px">Card, receipts and subscription management live in the billing portal in the live version. Demo rows only.</p>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <p class="eyebrow">Settings</p>
+      <h2>Your settings</h2>
+      <p class="sub">Saved in this browser for the demo. Day and call-count changes start tomorrow.</p>
+
+      <div class="panel">
+        <h3>Account</h3>
+        <div class="setrow">
+          <span class="k">Name</span>
+          <span class="v" data-setview="name">Roman Manuel</span>
+          <button class="btn ghost sm" type="button" data-change="name">Change</button>
+        </div>
+        <div class="setrow">
+          <span class="k">Email</span>
+          <span class="v" data-setview="email">you@example.com</span>
+          <button class="btn ghost sm" type="button" data-change="email">Change</button>
+        </div>
+        <div class="setrow">
+          <span class="k">Phone</span>
+          <span class="v" data-setview="phone">(407) 555-0142</span>
+          <button class="btn ghost sm" type="button" data-change="phone">Change</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Your days</h3>
+        <div id="dayToggles"></div>
+        <p class="hint" style="margin-top:10px">Saturday only runs when the team switches Saturday on, and only with a Saturday Day.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Calls a day</h3>
+        <div class="field" style="margin:0">
+          <label for="callsPerDay">First-in-line calls per day. We ring you first, then connect the caller.</label>
+          <select id="callsPerDay">
+            <option>5</option>
+            <option>7</option>
+            <option selected>10</option>
+            <option>12</option>
+            <option>15</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="savebar">
+        <button class="btn" id="saveSettings" type="button">Save changes</button>
+        <span class="saved-note" id="savedNote">Saved.</span>
+      </div>
+    </section>
+
+    <!-- ============ MORE ============ -->
+    <section class="view" id="view-more">
+      <p class="eyebrow">More</p>
+      <h2>More</h2>
+      <p class="sub">Signed in as <b id="moreEmail" style="color:var(--text)">you@example.com</b> (demo).</p>
+
+      <div class="more-list">
+        <button class="more-item" type="button" data-goto="settings">
+          <span>Settings<span class="sub">Name, email, phone, your days, calls a day</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+        <button class="more-item" type="button" data-goto="billing">
+          <span>Billing<span class="sub">Dialer seat, packages, promo code, invoices</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+        <button class="more-item" type="button" id="msgOpen">
+          <span>Message us<span class="sub">In-portal message. Replies come back by email.</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+        <button class="more-item" type="button" id="themeNoteBtn">
+          <span>Dark theme<span class="sub">On. This demo ships dark only, like the live portal.</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+        <button class="more-item" type="button" id="resetDemo">
+          <span>Reset demo data<span class="sub">Restore the seeded calls and settings in this browser</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+        <button class="more-item" type="button" id="signOut">
+          <span style="color:var(--red)">Sign out<span class="sub">Back to the sign-in screen</span></span>
+          <span class="arr">&#8250;</span>
+        </button>
+      </div>
+
+      <p class="sub" style="margin-top:22px">Demo mock for internal review. Placeholder copy and demo data throughout. Not a live portal. <a href="../index.html">Public site</a> &nbsp; <a href="../terms.html">Terms</a> &nbsp; <a href="../privacy.html">Privacy</a></p>
+    </section>
+
+  </main>
+
+  <!-- Fake recording player -->
+  <div class="player" id="player" role="dialog" aria-label="Recording player (demo)">
+    <div class="prow">
+      <button class="pbtn" id="playToggle" type="button" aria-label="Play or pause">&#9654;</button>
+      <div>
+        <div class="ptitle" id="playerTitle">Call recording</div>
+        <div class="psub">Demo player. No real audio.</div>
+      </div>
+      <button class="xbtn" id="playerClose" type="button" aria-label="Close player">&#10005;</button>
+    </div>
+    <div class="track"><div class="fill" id="playerFill"></div></div>
+    <div class="ptime"><span id="playerCur">0:00</span><span id="playerDur">0:00</span></div>
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="bottomnav" aria-label="Portal">
+    <button type="button" data-nav="calls"><span class="ic">&#128222;</span>Calls</button>
+    <button type="button" data-nav="stats" class="active"><span class="ic">&#128202;</span>Stats</button>
+    <button type="button" data-nav="credit"><span class="ic">&#128179;</span>Credit</button>
+    <button type="button" data-nav="more"><span class="ic">&#9776;</span>More</button>
+  </nav>
+</div>
+
+<!-- CHECKOUT MODAL (demo, same pattern as the public site) -->
+<div class="modal-back" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+  <div class="modal">
+    <h3 id="buyTitle">Buy calls</h3>
+    <p class="sub">Payment runs through a secure checkout in the live version. This demo does not submit or charge anything.</p>
+    <form id="buyForm">
+      <div class="field">
+        <label for="fPkg">Package</label>
+        <select id="fPkg">
+          <option data-price="1050">Lite Week, $1,050</option>
+          <option data-price="1500" selected>Core Week, $1,500</option>
+          <option data-price="1800">Overtime Week, $1,800</option>
+          <option data-price="300">Day Pass, 10 calls, $300</option>
+          <option data-price="210">Day Pass, 7 calls, $210</option>
+          <option data-price="300">Saturday Day, $300</option>
+          <option data-price="75">Backup agent, one day, $75</option>
+          <option data-price="375">Backup agent, one week, $375</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fMode">How do you want it?</label>
+        <select id="fMode">
+          <option>Subscribe, renews weekly</option>
+          <option>Buy one week only</option>
+        </select>
+      </div>
+      <div class="field"><label for="fName">Full name</label><input id="fName" required autocomplete="name"></div>
+      <div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="fPhone">Phone number</label><input id="fPhone" type="tel" required autocomplete="tel"></div>
+      <div class="field">
+        <label>Days you want calls</label>
+        <div class="days">
+          <label><input type="checkbox" checked>Mon</label>
+          <label><input type="checkbox" checked>Tue</label>
+          <label><input type="checkbox" checked>Wed</label>
+          <label><input type="checkbox" checked>Thu</label>
+          <label><input type="checkbox" checked>Fri</label>
+        </div>
+      </div>
+      <p class="form-ok" id="buyOk">Demo only. Nothing was submitted and no card was charged.</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="buyCancel">Cancel</button>
+        <button type="submit" class="btn">Continue to payment</button>
+      </div>
+      <p class="demo-note">First checkout also adds the $50 monthly dialer seat if you do not already hold one. Subscriber streak: $25 off per consecutive week, up to $100 off.</p>
+    </form>
+  </div>
+</div>
+
+<!-- MESSAGE MODAL -->
+<div class="modal-back" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+  <div class="modal">
+    <h3 id="msgTitle">Message us</h3>
+    <p class="sub">Replies come back by email. Leave out client names and phone numbers, we cannot look up a call from them here.</p>
+    <form id="msgForm">
+      <div class="field">
+        <label for="msgText">Your message</label>
+        <textarea id="msgText" required placeholder="How can we help?"></textarea>
+      </div>
+      <p class="form-ok" id="msgOk">Demo only. Nothing was sent.</p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="msgCancel">Cancel</button>
+        <button type="submit" class="btn">Send message</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="portal.js"></script>
+</body>
+</html>

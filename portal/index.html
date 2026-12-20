@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent sign in | VTR Leads</title>
+<meta name="description" content="Demo agent portal sign in for VTR Leads. Placeholder demo, no real account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="shell">
+  <div class="signin-wrap">
+    <a class="logo" href="../index.html">VTR <span>Leads</span><small>Powered by Eterna</small></a>
+
+    <div class="signin-card" style="margin-top:22px">
+      <p class="eyebrow">Agent portal</p>
+
+      <!-- Step 1: email -->
+      <div class="step active" id="stepEmail">
+        <h1>Sign in</h1>
+        <p class="sub">Enter your email and we send you a 6-digit sign-in code. No password. This is a demo portal, so any email works and no real code is sent.</p>
+        <form id="emailForm">
+          <div class="field">
+            <label for="siEmail">Email</label>
+            <input id="siEmail" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <button class="btn block" type="submit">Email me a code</button>
+        </form>
+        <p class="demo-note">Demo only. Nothing is emailed and no account is created.</p>
+      </div>
+
+      <!-- Step 2: code -->
+      <div class="step" id="stepCode">
+        <h1>Enter your code</h1>
+        <p class="sub">We sent a 6-digit code to <b id="codeEmailLabel" style="color:var(--text)">your email</b>. Demo build: any 6-digit code works, try 123456.</p>
+        <form id="codeForm">
+          <div class="field">
+            <div class="code-inputs" id="codeInputs">
+              <input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 2">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 3">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 4">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 5">
+              <input inputmode="numeric" maxlength="1" aria-label="Digit 6">
+            </div>
+          </div>
+          <p class="form-ok" id="codeErr" style="color:var(--red)">Enter all 6 digits to continue.</p>
+          <button class="btn block" type="submit">Sign in</button>
+        </form>
+        <div class="row" style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn ghost sm" id="backBtn" type="button">Use a different email</button>
+          <button class="btn ghost sm" id="resendBtn" type="button">Resend code</button>
+        </div>
+        <p class="form-ok" id="resendOk">Demo code resent. Any 6 digits work.</p>
+      </div>
+
+      <!-- Already signed in -->
+      <div class="step" id="stepDone">
+        <h1>You are signed in</h1>
+        <p class="sub">Signed in as <b id="doneEmail" style="color:var(--text)"></b> in this demo browser.</p>
+        <a class="btn block" href="app.html">Open the portal</a>
+        <div class="row" style="display:flex;gap:10px;margin-top:14px">
+          <button class="btn ghost sm" id="signOutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="signin-foot">Demo mock for internal review. Placeholder copy throughout. Not a live portal.<br>
+    <a href="../index.html">Back to the public site</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var LS_EMAIL = "vtr_portal_email", LS_AUTH = "vtr_portal_auth";
+  var steps = { email: document.getElementById("stepEmail"), code: document.getElementById("stepCode"), done: document.getElementById("stepDone") };
+  function show(name){
+    Object.keys(steps).forEach(function(k){ steps[k].classList.toggle("active", k === name); });
+  }
+  var email = "";
+  try { email = localStorage.getItem(LS_EMAIL) || ""; } catch(e){}
+  var authed = false;
+  try { authed = localStorage.getItem(LS_AUTH) === "1"; } catch(e){}
+  if(authed && email){
+    document.getElementById("doneEmail").textContent = email;
+    show("done");
+  } else if(new URLSearchParams(location.search).get("step") === "code"){
+    document.getElementById("codeEmailLabel").textContent = email || "your email";
+    show("code");
+  }
+
+  document.getElementById("emailForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    email = document.getElementById("siEmail").value.trim();
+    if(!email) return;
+    try { localStorage.setItem(LS_EMAIL, email); } catch(err){}
+    document.getElementById("codeEmailLabel").textContent = email;
+    show("code");
+    var first = document.querySelector("#codeInputs input");
+    if(first) first.focus();
+  });
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("#codeInputs input"));
+  boxes.forEach(function(box, i){
+    box.addEventListener("input", function(){
+      box.value = box.value.replace(/\D/g, "").slice(0, 1);
+      if(box.value && i < boxes.length - 1) boxes[i + 1].focus();
+    });
+    box.addEventListener("keydown", function(e){
+      if(e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+    });
+    box.addEventListener("paste", function(e){
+      e.preventDefault();
+      var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+      boxes.forEach(function(b, j){ b.value = text[j] || ""; });
+      if(text.length) boxes[Math.min(text.length, 5)].focus();
+    });
+  });
+
+  document.getElementById("codeForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = boxes.map(function(b){ return b.value; }).join("");
+    if(code.length !== 6){
+      document.getElementById("codeErr").style.display = "block";
+      return;
+    }
+    document.getElementById("codeErr").style.display = "none";
+    try {
+      localStorage.setItem(LS_AUTH, "1");
+      if(email) localStorage.setItem(LS_EMAIL, email);
+    } catch(err){}
+    location.href = "app.html";
+  });
+
+  document.getElementById("backBtn").addEventListener("click", function(){ show("email"); });
+  document.getElementById("resendBtn").addEventListener("click", function(){
+    var ok = document.getElementById("resendOk");
+    ok.style.display = "block";
+    setTimeout(function(){ ok.style.display = "none"; }, 3000);
+  });
+  document.getElementById("signOutBtn").addEventListener("click", function(){
+    try { localStorage.removeItem(LS_AUTH); } catch(e){}
+    show("email");
+  });
+})();
+</script>
+</body>
+</html>
