@@ -72,6 +72,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .icon-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
 
 /* Reveal on scroll: hidden state only when JS is running (html.js) */
+[id]{scroll-margin-top:84px}
 html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
 html.js .rv.in{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
